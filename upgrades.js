@@ -68,6 +68,7 @@ H5PUpgrades['H5P.SortParagraphsCFRD'] = (function () {
               displayMode: 'both',
               introButtonLabel: 'Start',
               tabButtonLabel: 'Instructions',
+              tabButtonLabelOpen: 'Hide',
               startCollapsed: true,
             };
             delete parameters.taskDescription;
