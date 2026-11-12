@@ -48,6 +48,8 @@ function SortParagraphsCFRD(params, contentId, extras) {
     overallFeedback: {
       popupBackgroundColor: '#ffffff',
       feedbackTextColor: '#333333',
+      feedbackBodyFontSize: 1,
+      feedbackCloseIconSize: 1.2,
       overallFeedback: [],
     },
     appearance: {},
@@ -467,6 +469,9 @@ SortParagraphsCFRD.prototype.showOverallFeedback = function () {
       alwaysShowClose: true,
       dismissible: true,
       popupBackgroundColor: resolved.popupBackgroundColor,
+      feedbackBodyFontSize: resolved.feedbackBodyFontSize,
+      feedbackLeadFontSize: resolved.feedbackLeadFontSize,
+      feedbackCloseIconSize: resolved.feedbackCloseIconSize,
       plainText: resolved.plainText,
       onClose: function () {
         self.showButton('show-feedback');

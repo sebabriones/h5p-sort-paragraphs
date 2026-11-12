@@ -111,6 +111,8 @@ H5PUpgrades['H5P.SortParagraphsCFRD'] = (function () {
             parameters.overallFeedback = {
               popupBackgroundColor: '#ffffff',
               feedbackTextColor: '#333333',
+              feedbackBodyFontSize: 1,
+              feedbackCloseIconSize: 1.2,
               overallFeedback: overallFeedback,
             };
           }
@@ -121,6 +123,12 @@ H5PUpgrades['H5P.SortParagraphsCFRD'] = (function () {
           ) {
             overallFeedback.popupBackgroundColor = '#ffffff';
             overallFeedback.feedbackTextColor = '#333333';
+            if (overallFeedback.feedbackBodyFontSize == null) {
+              overallFeedback.feedbackBodyFontSize = 1;
+            }
+            if (overallFeedback.feedbackCloseIconSize == null) {
+              overallFeedback.feedbackCloseIconSize = 1.2;
+            }
           }
 
           finished(null, parameters);
@@ -144,6 +152,12 @@ H5PUpgrades['H5P.SortParagraphsCFRD'] = (function () {
           parameters.overallFeedback = {
             popupBackgroundColor: overallFeedback.popupBackgroundColor || '#ffffff',
             feedbackTextColor: overallFeedback.feedbackTextColor || '#333333',
+            feedbackBodyFontSize: overallFeedback.feedbackBodyFontSize == null ?
+              1 :
+              overallFeedback.feedbackBodyFontSize,
+            feedbackCloseIconSize: overallFeedback.feedbackCloseIconSize == null ?
+              1.2 :
+              overallFeedback.feedbackCloseIconSize,
             overallFeedback: ranges,
           };
 

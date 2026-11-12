@@ -108,6 +108,8 @@ function migrateLegacyParameters(p) {
     p.overallFeedback = {
       popupBackgroundColor: '#ffffff',
       feedbackTextColor: '#333333',
+      feedbackBodyFontSize: 1,
+      feedbackCloseIconSize: 1.2,
       overallFeedback: of
     };
     of = p.overallFeedback;
@@ -115,6 +117,8 @@ function migrateLegacyParameters(p) {
   else if (of && typeof of === 'object' && !of.popupBackgroundColor) {
     of.popupBackgroundColor = '#ffffff';
     if (!of.feedbackTextColor) { of.feedbackTextColor = '#333333'; }
+    if (of.feedbackBodyFontSize == null) { of.feedbackBodyFontSize = 1; }
+    if (of.feedbackCloseIconSize == null) { of.feedbackCloseIconSize = 1.2; }
   }
 
   /* ── Patch 3: normalize ranges saved as numeric object keys ── */
@@ -125,6 +129,8 @@ function migrateLegacyParameters(p) {
     p.overallFeedback = {
       popupBackgroundColor: of.popupBackgroundColor || '#ffffff',
       feedbackTextColor: of.feedbackTextColor || '#333333',
+      feedbackBodyFontSize: of.feedbackBodyFontSize == null ? 1 : of.feedbackBodyFontSize,
+      feedbackCloseIconSize: of.feedbackCloseIconSize == null ? 1.2 : of.feedbackCloseIconSize,
       overallFeedback: ranges
     };
     for (key in p.overallFeedback) {
