@@ -443,6 +443,19 @@
   padding-right: 1em;
 }
 
+/* Popup is hoisted to play-area (not content) so it centers on the visible frame. */
+.h5p-sort-paragraphs-cfrd .h5p-sp-play-area > .h5p-question-feedback.h5p-question-popup {
+  width: min(90%, 100%);
+  max-width: calc(100% - 2em);
+  z-index: 20;
+  background-color: var(--sp-feedback-bg);
+  color: var(--sp-feedback-color);
+}
+
+.h5p-sort-paragraphs-cfrd .h5p-sp-play-area > .h5p-question-feedback-tail {
+  z-index: 19;
+}
+
 .h5p-sort-paragraphs-cfrd .h5p-question-feedback.h5p-question-popup {
   width: min(90%, 100%);
   max-width: 100%;

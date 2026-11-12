@@ -8,6 +8,8 @@ import {
   scheduleContextImageAttach,
   scheduleInlineEvaluationLayout,
   setupPlayAreaLayout,
+  usesFeedbackPopup,
+  hoistFeedbackPopupToPlayArea,
   applyActivityAppearance,
   refreshInstructionsScale,
   getContextLayoutClass,
@@ -236,10 +238,11 @@ function SortParagraphsCFRD(params, contentId, extras) {
   if (typeof originalSetFeedback === 'function') {
     self.setFeedback = function (content, score, maxScore, scoreBarLabel, helpText, popupSettings) {
       const result = originalSetFeedback.apply(self, arguments);
-      const isPopup = popupSettings != null &&
-        popupSettings.showAsPopup === true &&
-        content !== undefined &&
-        String(content).trim().length > 0;
+      const isPopup = usesFeedbackPopup(content, popupSettings);
+
+      if (isPopup) {
+        hoistFeedbackPopupToPlayArea(self);
+      }
 
       if (self.$container && self.$container.length) {
         scheduleInlineEvaluationLayout(self.$container, self, {
@@ -247,6 +250,15 @@ function SortParagraphsCFRD(params, contentId, extras) {
         });
       }
 
+      return result;
+    };
+  }
+
+  const originalShowFeedbackPopup = self.showFeedbackPopup;
+  if (typeof originalShowFeedbackPopup === 'function') {
+    self.showFeedbackPopup = function () {
+      const result = originalShowFeedbackPopup.apply(self, arguments);
+      hoistFeedbackPopupToPlayArea(self);
       return result;
     };
   }

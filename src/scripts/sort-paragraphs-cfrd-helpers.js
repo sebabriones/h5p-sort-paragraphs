@@ -130,8 +130,58 @@ export function setupPlayAreaLayout($container) {
 }
 
 /**
+ * Whether setFeedback will show overall feedback as a popup in the play area.
+ *
+ * @param {string} content
+ * @param {object} [popupSettings]
+ * @returns {boolean}
+ */
+export function usesFeedbackPopup(content, popupSettings) {
+  return popupSettings != null &&
+    popupSettings.showAsPopup === true &&
+    content !== undefined &&
+    String(content).trim().length > 0;
+}
+
+/**
+ * QuestionCFRD appends the feedback popup inside .h5p-question-content.
+ * Move popup + tail to .h5p-sp-play-area so centering uses the play area.
+ * Must run before Question's deferred positionFeedbackPopup.
+ *
+ * @param {object} instance
+ */
+export function hoistFeedbackPopupToPlayArea(instance) {
+  const $playArea = instance && instance.$playArea;
+  let $popup;
+  let $tail;
+
+  if (!$playArea || !$playArea.length) {
+    return;
+  }
+
+  $popup = $playArea.find('.h5p-question-feedback.h5p-question-popup').first();
+  if (!$popup.length) {
+    return;
+  }
+
+  $tail = $popup.siblings('.h5p-question-feedback-tail');
+  if (!$tail.length) {
+    $tail = $playArea.find('.h5p-question-feedback-tail').first();
+  }
+
+  if (!$popup.parent().is($playArea)) {
+    $popup.appendTo($playArea);
+  }
+
+  if ($tail.length && !$tail.parent().is($playArea)) {
+    $tail.appendTo($playArea);
+  }
+}
+
+/**
  * Move inline scorebar/feedback out of the play area (QuestionCFRD insert() anchors
  * after content, which lives inside .h5p-sp-play-area after setupPlayAreaLayout).
+ * Popup feedback stays in the play area (direct child after hoist).
  *
  * @param {H5P.jQuery} $container
  */
