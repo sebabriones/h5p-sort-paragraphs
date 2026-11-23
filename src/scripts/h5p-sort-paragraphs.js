@@ -49,7 +49,6 @@ function SortParagraphsCFRD(params, contentId, extras) {
     paragraphs: [],
     overallFeedback: {
       popupBackgroundColor: '#ffffff',
-      feedbackTextColor: '#333333',
       feedbackBodyFontSize: 1,
       feedbackCloseIconSize: 1.2,
       overallFeedback: [],
@@ -471,6 +470,7 @@ SortParagraphsCFRD.prototype.showOverallFeedback = function () {
     self.contentId,
     score,
     max,
+    { allowHtml: true, omitLead: true },
   );
   let popupSettings;
 

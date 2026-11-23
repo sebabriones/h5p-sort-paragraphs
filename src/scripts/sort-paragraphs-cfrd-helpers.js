@@ -588,7 +588,6 @@ export function normalizeCfrdParams(params) {
 
     params.overallFeedback = {
       popupBackgroundColor: source.popupBackgroundColor || '#ffffff',
-      feedbackTextColor: source.feedbackTextColor || '#333333',
       feedbackBodyFontSize: source.feedbackBodyFontSize == null ? 1 : source.feedbackBodyFontSize,
       feedbackCloseIconSize: source.feedbackCloseIconSize == null ? 1.2 : source.feedbackCloseIconSize,
       overallFeedback: ranges,
