@@ -633,18 +633,32 @@
                                          },
                                          {
                                              "label":  "Texto",
-                                             "description":  "Tamaños de letra de párrafos y contexto, y color de texto del contexto. Los tamaños se guardan como número sin unidad (por ejemplo 1, no 1em).",
+                                             "description":  "Tamaño de letra de los párrafos. Los tamaños se guardan como número sin unidad (por ejemplo 1, no 1em).",
                                              "fields":  [
                                                             {
                                                                 "label":  "Tamaño de letra de párrafos",
                                                                 "description":  "Tamaño del texto relativo al área de juego (em). Se guarda como número (predeterminado 1)."
-                                                            },
+                                                            }
+                                                        ]
+                                         },
+                                         {
+                                             "label":  "Contexto",
+                                             "description":  "Colores, tamaño de letra y relleno horizontal del panel de contexto (texto y medio).",
+                                             "fields":  [
                                                             {
                                                                 "label":  "Color de texto de contexto"
                                                             },
                                                             {
                                                                 "label":  "Tamaño de letra del contexto",
                                                                 "description":  "Tamaño del texto relativo al área de juego (em). Se guarda como número (predeterminado 1)."
+                                                            },
+                                                            {
+                                                                "label":  "Relleno horizontal del texto de contexto",
+                                                                "description":  "Relleno izquierdo y derecho del texto de contexto, relativo al área de juego (em). El valor por defecto es 0."
+                                                            },
+                                                            {
+                                                                "label":  "Relleno horizontal del medio de contexto",
+                                                                "description":  "Relleno izquierdo y derecho de la imagen o video de contexto, relativo al área de juego (em). El valor por defecto es 0."
                                                             }
                                                         ]
                                          },

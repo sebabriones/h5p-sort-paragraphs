@@ -19,6 +19,8 @@ H5P.SortParagraphsCFRD = H5P.SortParagraphsCFRD || {};
     contextText: '#555555',
     paragraphFontSize: 1,
     contextFontSize: 1,
+    contextTextPaddingX: 0,
+    contextMediaPaddingX: 0,
     paragraphDragOpacity: 0.4,
     correctBackground: '#b6e4ce',
     correctBorderColor: '#b6e4ce',
@@ -93,7 +95,9 @@ H5P.SortParagraphsCFRD = H5P.SortParagraphsCFRD || {};
     activeBorderWidth: '--sp-active-border-width',
     dropBorderWidth: '--sp-drop-border-width',
     paragraphFontSize: '--sp-paragraph-font-size',
-    contextFontSize: '--sp-context-font-size'
+    contextFontSize: '--sp-context-font-size',
+    contextTextPaddingX: '--sp-context-text-padding-x',
+    contextMediaPaddingX: '--sp-context-media-padding-x'
   };
 
   var CSS_PX_VAR_KEYS = {
@@ -151,6 +155,23 @@ H5P.SortParagraphsCFRD = H5P.SortParagraphsCFRD || {};
     return (value === undefined || value === null || value === '') ?
       fallback :
       String(value);
+  }
+
+  /**
+   * Prefer primary when set; otherwise fallback (legacy flat fields).
+   *
+   * @param {*} primary
+   * @param {*} fallback
+   * @returns {*}
+   */
+  function pickValue(primary, fallback) {
+    if (primary !== undefined && primary !== null && primary !== '') {
+      return primary;
+    }
+    if (fallback !== undefined && fallback !== null && fallback !== '') {
+      return fallback;
+    }
+    return primary !== undefined && primary !== null ? primary : fallback;
   }
 
   /**
@@ -479,6 +500,7 @@ H5P.SortParagraphsCFRD = H5P.SortParagraphsCFRD || {};
   function readAppearanceFields(appearance) {
     var paragraphs = (appearance && appearance.paragraphColors) || {};
     var text = resolveTextStyle(appearance);
+    var context = (appearance && appearance.contextAppearance) || {};
     var correct = (appearance && appearance.correctColors) || {};
     var wrong = (appearance && appearance.wrongColors) || {};
     var interaction = (appearance && appearance.paragraphInteraction) || {};
@@ -540,9 +562,11 @@ H5P.SortParagraphsCFRD = H5P.SortParagraphsCFRD || {};
         resolveUseBorder(hover, paragraphs.hoverBorderColor, false)
       ),
       paragraphBorderRadius: paragraphs.borderRadius,
-      contextText: text.contextColor,
+      contextText: pickValue(context.textColor, text.contextColor),
       paragraphFontSize: text.paragraphFontSize,
-      contextFontSize: text.contextFontSize,
+      contextFontSize: pickValue(context.fontSize, text.contextFontSize),
+      contextTextPaddingX: pickValue(context.textPaddingX, text.contextTextPaddingX),
+      contextMediaPaddingX: pickValue(context.mediaPaddingX, text.contextMediaPaddingX),
       correctBackground: resolveFill(correct, {
         solidKey: 'background',
         fallbackSolid: APPEARANCE_DEFAULTS.correctBackground

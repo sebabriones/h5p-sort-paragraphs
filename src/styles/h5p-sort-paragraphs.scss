@@ -17,6 +17,8 @@
   --sp-context-color: #555555;
   --sp-paragraph-font-size: 1em;
   --sp-context-font-size: 1em;
+  --sp-context-text-padding-x: 0em;
+  --sp-context-media-padding-x: 0em;
   --sp-paragraph-drag-opacity: 0.4;
   --sp-correct-bg: #b6e4ce;
   --sp-correct-border-color: #b6e4ce;
@@ -159,10 +161,15 @@
 }
 
 .h5p-sp-play-area .h5p-sp-context-text {
+  box-sizing: border-box;
   flex: 0 0 auto;
   font-size: var(--sp-context-font-size, 1em);
   line-height: 1.5;
   color: var(--sp-context-color);
+  overflow-wrap: break-word;
+  padding-left: var(--sp-context-text-padding-x, 0em);
+  padding-right: var(--sp-context-text-padding-x, 0em);
+  word-wrap: break-word;
 }
 
 .h5p-sp-play-area .h5p-sp-context-text p {
@@ -174,9 +181,13 @@
 }
 
 .h5p-sp-context-media {
+  box-sizing: border-box;
   flex: 0 0 auto;
   min-width: 0;
   max-width: 100%;
+  padding-left: var(--sp-context-media-padding-x, 0em);
+  padding-right: var(--sp-context-media-padding-x, 0em);
+  width: 100%;
 }
 
 .h5p-sp-context-media .h5p-image {

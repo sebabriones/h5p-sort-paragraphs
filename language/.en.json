@@ -638,18 +638,32 @@
                                          },
                                          {
                                              "label":  "Text",
-                                             "description":  "Font sizes for paragraphs and context, and context text color. Sizes are stored as unitless numbers (for example 1, not 1em).",
+                                             "description":  "Font size for paragraphs. Sizes are stored as unitless numbers (for example 1, not 1em).",
                                              "fields":  [
                                                             {
                                                                 "label":  "Paragraph font size",
                                                                 "description":  "Text size relative to the play area (em). Stored as a number (default 1)."
-                                                            },
+                                                            }
+                                                        ]
+                                         },
+                                         {
+                                             "label":  "Context",
+                                             "description":  "Colors, font size and horizontal padding for the context panel (text and media).",
+                                             "fields":  [
                                                             {
                                                                 "label":  "Context text color"
                                                             },
                                                             {
                                                                 "label":  "Context font size",
                                                                 "description":  "Text size relative to the play area (em). Stored as a number (default 1)."
+                                                            },
+                                                            {
+                                                                "label":  "Context text horizontal padding",
+                                                                "description":  "Left and right padding for context text, relative to the play area (em). Default is 0."
+                                                            },
+                                                            {
+                                                                "label":  "Context media horizontal padding",
+                                                                "description":  "Left and right padding for context image or video, relative to the play area (em). Default is 0."
                                                             }
                                                         ]
                                          },

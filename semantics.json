@@ -1756,7 +1756,7 @@
         "label": "Text",
         "importance": "low",
         "optional": true,
-        "description": "Font sizes for paragraphs and context, and context text color. Sizes are unitless numbers in em (for example 1, not 1em).",
+        "description": "Font size for paragraphs. Sizes are unitless numbers in em (for example 1, not 1em).",
         "fields": [
           {
             "name": "paragraphFontSize",
@@ -1768,9 +1768,19 @@
             "max": 3,
             "decimals": 2,
             "unit": "em"
-          },
+          }
+        ]
+      },
+      {
+        "name": "contextAppearance",
+        "type": "group",
+        "label": "Context",
+        "importance": "low",
+        "optional": true,
+        "description": "Colors, font size and horizontal padding for the context panel (text and media).",
+        "fields": [
           {
-            "name": "contextColor",
+            "name": "textColor",
             "type": "text",
             "widget": "colorSelector",
             "label": "Context text color",
@@ -1781,13 +1791,35 @@
             }
           },
           {
-            "name": "contextFontSize",
+            "name": "fontSize",
             "type": "number",
             "label": "Context font size",
             "description": "Text size relative to the play area (em). Stored as a number (default 1).",
             "default": 1,
             "min": 0.5,
             "max": 3,
+            "decimals": 2,
+            "unit": "em"
+          },
+          {
+            "name": "textPaddingX",
+            "type": "number",
+            "label": "Context text horizontal padding",
+            "description": "Left and right padding for context text, relative to the play area (em). Default is 0.",
+            "default": 0,
+            "min": 0,
+            "max": 8,
+            "decimals": 2,
+            "unit": "em"
+          },
+          {
+            "name": "mediaPaddingX",
+            "type": "number",
+            "label": "Context media horizontal padding",
+            "description": "Left and right padding for context image or video, relative to the play area (em). Default is 0.",
+            "default": 0,
+            "min": 0,
+            "max": 8,
             "decimals": 2,
             "unit": "em"
           }
